@@ -247,6 +247,13 @@ body.has-back .back-fallback{display:none}
 .ed-form textarea,.ed-form input{width:100%;border:2px solid #aaa;border-radius:8px;padding:8px 10px;background:#fff}
 .ed-form textarea{min-height:90px;resize:vertical}
 .row-btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.ed-sheet{border:3px dashed var(--orange,#F15F29);border-radius:12px;padding:10px 14px;margin-bottom:14px;background:#fffbe6}
+.ed-sheet .hf{font-size:1.2rem;color:var(--red)}
+.ed-sheet label{display:block;font-size:.85rem;font-weight:700;margin:6px 0 4px}
+.gs-row{display:flex;gap:10px;align-items:center;margin-top:6px}
+.gs-row input,.gs-row select{flex:1;min-width:0;border:2px solid #aaa;border-radius:8px;padding:8px 10px;background:#fff;font:inherit}
+.ed-sheet .note{margin:8px 0 0}
+.ed-sheet .note.err{color:#b00000;font-weight:700}
 .help-body{line-height:1.55}
 .help-body table{border-collapse:collapse;margin:8px 0}
 .help-body td{padding:3px 12px 3px 0;vertical-align:top}
@@ -369,6 +376,13 @@ body.has-back .back-fallback{display:none}
 <div class="modal" id="editorModal">
   <div class="panel">
     <div class="modal-head"><h2 class="banner" data-i18n="edTitle"></h2><button class="btn small" data-close="editorModal" data-i18n="close"></button></div>
+    <div class="ed-sheet">
+      <div class="hf" data-i18n="gsTitle"></div>
+      <label data-i18n="gsLink"></label>
+      <div class="gs-row"><input id="gsUrl" spellcheck="false"><button class="btn cyan small" id="gsLoad" data-i18n="gsLoad"></button></div>
+      <div class="gs-row" id="gsPick" hidden><select id="gsSet"></select><button class="btn good small" id="gsUse" data-i18n="gsUse"></button></div>
+      <p class="note" id="gsMsg" data-i18n="gsNote"></p>
+    </div>
     <div class="ed-grid">
       <div class="ed-letters" id="edLetters"></div>
       <div class="ed-form">
@@ -495,6 +509,7 @@ const I18N = {
     deck:'Deck', discard:'Discard', cardsLeft:'{0} cards', tilesInfo:'Tiles left: {0}', timeInfo:'⏱ {0} · tiles left: {1}', champions:'Champions', playAgain:'Play again', backSetup:'Back to setup', pts:'pts',
     edTitle:'Question editor', edQuestion:'Question', edAnswer:'Answer', edExtra:'Note / level', save:'Save', clear:'Clear', exportQ:'Export JSON', importQ:'Import JSON', resetQ:'Restore default questions',
     saved:'Saved question {0}.', imported:'Questions imported.', importFail:'Could not read this file.', resetDone:'Default questions restored.', confirmReset:'Replace ALL questions with the default set?', close:'Close',
+    gsTitle:'Load questions from Google Sheet', gsLink:'Google Sheet link', gsLoad:'Load', gsUse:'Use this set', gsNote:'Only questions ticked "Duyệt" (approved) are loaded. The Sheet must be shared as "Anyone with the link can view".', gsLoading:'Loading…', gsBadUrl:'This is not a Google Sheet link.', gsFail:'Could not load the Sheet. Check that it is shared as "Anyone with the link can view", and that the computer is online.', gsNone:'No approved questions yet. Tick "Duyệt" in the Sheet first.', gsFound:'Found {0} set(s) with approved questions. Pick one, then press "Use this set".', gsSetOpt:'{0} ({1} questions)', gsConfirm:'Replace ALL current questions with the set "{0}"?', gsDone:'Loaded {0} questions from set "{1}".', gsExtra:'{0} letter(s) had more than one approved question: one was picked at random.', gsNoLetter:'{0} question(s) had no letter and were put on free letters.', gsOver:'{0} question(s) did not fit (all 26 letters used).',
     noQuestion:'(No question for this letter yet. Open Questions to add one.)', needQuestions:'Add at least 4 questions first.',
     storageNote:'Questions and settings are saved in this browser only. The web link and the file on this computer keep separate copies.',
     leaveGame:'Leave this game and go back to setup? Scores will be lost.', confirmEnd:'End the game now and show the winners with the current scores?', handLabel:{defuse:'Defuse',skip:'Skip',nope:'Nope'}, debt:'+{0} draws',
@@ -524,6 +539,7 @@ const I18N = {
     deck:'Chồng bài', discard:'Bài đã bỏ', cardsLeft:'{0} lá', tilesInfo:'Còn {0} ô', timeInfo:'⏱ {0} · còn {1} ô', champions:'Vinh danh', playAgain:'Chơi lại', backSetup:'Về cài đặt', pts:'điểm',
     edTitle:'Soạn câu hỏi', edQuestion:'Câu hỏi', edAnswer:'Đáp án', edExtra:'Ghi chú / cấp độ', save:'Lưu', clear:'Xoá', exportQ:'Xuất JSON', importQ:'Nhập JSON', resetQ:'Khôi phục bộ câu hỏi mặc định',
     saved:'Đã lưu câu {0}.', imported:'Đã nhập câu hỏi.', importFail:'Không đọc được file này.', resetDone:'Đã khôi phục câu hỏi mặc định.', confirmReset:'Thay TOÀN BỘ câu hỏi bằng bộ mặc định?', close:'Đóng',
+    gsTitle:'Lấy câu hỏi từ Google Sheet', gsLink:'Link Google Sheet', gsLoad:'Tải', gsUse:'Dùng bộ này', gsNote:'Chỉ lấy câu đã tick "Duyệt". Sheet phải chia sẻ ở chế độ "Bất kỳ ai có đường liên kết đều xem được".', gsLoading:'Đang tải…', gsBadUrl:'Đây không phải link Google Sheet.', gsFail:'Không tải được Sheet. Kiểm tra Sheet đã chia sẻ "Bất kỳ ai có đường liên kết đều xem được" và máy có mạng.', gsNone:'Chưa có câu nào được duyệt. Hãy tick "Duyệt" trong Sheet trước.', gsFound:'Có {0} bộ có câu đã duyệt. Chọn bộ rồi bấm "Dùng bộ này".', gsSetOpt:'{0} ({1} câu)', gsConfirm:'Thay TOÀN BỘ câu hỏi hiện tại bằng bộ "{0}"?', gsDone:'Đã lấy {0} câu từ bộ "{1}".', gsExtra:'{0} chữ cái có nhiều câu đã duyệt: game chọn ngẫu nhiên một câu.', gsNoLetter:'{0} câu chưa ghi ô chữ, đã xếp vào chữ còn trống.', gsOver:'{0} câu không còn chỗ (đã đủ 26 chữ).',
     noQuestion:'(Ô này chưa có câu hỏi. Mở mục Câu hỏi để thêm.)', needQuestions:'Cần ít nhất 4 câu hỏi.',
     storageNote:'Câu hỏi và cài đặt chỉ lưu trong trình duyệt này. Bản mở từ link web và bản mở từ file trên máy lưu riêng, không dùng chung.',
     leaveGame:'Thoát ván này và về màn cài đặt? Điểm sẽ mất.', confirmEnd:'Kết thúc game ngay và vinh danh theo điểm hiện tại?', handLabel:{defuse:'Defuse',skip:'Skip',nope:'Nope'}, debt:'+{0} lá',
@@ -558,7 +574,8 @@ function applyI18n(){
    ========================================================= */
 function lsGet(k){ try{ return JSON.parse(localStorage.getItem(k)); }catch(e){ return null; } }
 function lsSet(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
-const DEFAULT_SETTINGS = {lang:'vi', count:2, teams:[], mode:'tiles', tiles:16, minutes:30, sound:true, voice:false, forceFx:false};
+const DEFAULT_SHEET = 'https://docs.google.com/spreadsheets/d/1-vwPqbRycBRiHu96Nzbvp_W7psmt4XW_pzlEwJdG5BQ/edit';
+const DEFAULT_SETTINGS = {sheetUrl:DEFAULT_SHEET, sheetSet:'', lang:'vi', count:2, teams:[], mode:'tiles', tiles:16, minutes:30, sound:true, voice:false, forceFx:false};
 let S = Object.assign({}, DEFAULT_SETTINGS, lsGet(LS_SETTINGS) || {});
 for (let i=0;i<6;i++){
   if (!S.teams[i]) S.teams[i] = {name:'', color:COLORS[i]};
@@ -1290,7 +1307,7 @@ function startGame(){
    EDITOR
    ========================================================= */
 let edLetter = 'A';
-function openEditor(){ renderEdLetters(); loadEd(); openModal('editorModal'); }
+function openEditor(){ renderEdLetters(); loadEd(); $('gsUrl').value = S.sheetUrl || DEFAULT_SHEET; openModal('editorModal'); }
 function renderEdLetters(){
   const box = $('edLetters'); box.innerHTML = '';
   LETTERS.forEach(l => {
@@ -1386,6 +1403,94 @@ $('edClear').addEventListener('click', () => { $('edQ').value = ''; $('edA').val
 $('edExport').addEventListener('click', exportQ);
 $('edImport').addEventListener('change', e => { if (e.target.files[0]) importQ(e.target.files[0]); e.target.value = ''; });
 $('edReset').addEventListener('click', () => { if (confirm(t('confirmReset'))){ Q = JSON.parse(JSON.stringify(DEFAULT_QUESTIONS)); saveQuestions(); renderEdLetters(); loadEd(); toast(t('resetDone')); } });
+
+/* =========================================================
+   GOOGLE SHEET (tab "Câu hỏi": Tên bộ | Ô chữ | Câu hỏi | Đáp án | Trình độ | Duyệt)
+   JSONP via gviz so it also works when the file is opened from disk (file://).
+   ========================================================= */
+let gsSets = {};
+function gsMsg(text, err){ const m = $('gsMsg'); m.textContent = text; m.classList.toggle('err', !!err); }
+function sheetIdFrom(url){
+  url = String(url || '').trim();
+  const m = url.match(/\/spreadsheets\/d\/([a-zA-Z0-9_-]+)/);
+  if (m) return m[1];
+  return /^[a-zA-Z0-9_-]{25,}$/.test(url) ? url : null;
+}
+function fetchSheet(id, tab){
+  return new Promise((resolve, reject) => {
+    const cb = '__ekSheet' + Date.now();
+    const s = document.createElement('script');
+    const done = () => { clearTimeout(timer); delete window[cb]; s.remove(); };
+    const timer = setTimeout(() => { done(); reject(new Error('timeout')); }, 12000);
+    window[cb] = data => { done(); resolve(data); };
+    s.onerror = () => { done(); reject(new Error('network')); };
+    s.src = 'https://docs.google.com/spreadsheets/d/' + id + '/gviz/tq?tqx=out:json;responseHandler:' + cb +
+            '&headers=1&sheet=' + encodeURIComponent(tab) + '&_=' + Date.now();
+    document.head.appendChild(s);
+  });
+}
+const normHead = s => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd').replace(/\s+/g, ' ').trim();
+function parseSheet(data){
+  if (!data || data.status === 'error' || !data.table) throw new Error('bad');
+  const heads = data.table.cols.map(c => normHead(c.label));
+  const col = (names, fallback) => { const i = heads.findIndex(h => names.includes(h)); return i >= 0 ? i : fallback; };
+  const iSet = col(['ten bo'], 0), iLet = col(['o chu', 'chu cai'], 1), iQ = col(['cau hoi'], 2),
+        iA = col(['dap an'], 3), iLv = col(['trinh do', 'cap do'], 4), iOk = col(['duyet'], 5);
+  const val = (row, i) => { const c = row.c && row.c[i]; if (!c) return ''; return c.v === null || c.v === undefined ? (c.f || '') : c.v; };
+  const sets = {};
+  (data.table.rows || []).forEach(r => {
+    const ok = val(r, iOk); if (!(ok === true || String(ok).toUpperCase() === 'TRUE')) return;
+    const question = String(val(r, iQ)).trim(); if (!question) return;
+    const name = String(val(r, iSet)).trim() || '(?)';
+    (sets[name] = sets[name] || []).push({
+      letter: String(val(r, iLet)).trim().toUpperCase().charAt(0),
+      question, answer: String(val(r, iA)).trim(), extra: String(val(r, iLv)).trim()
+    });
+  });
+  return sets;
+}
+async function gsLoad(){
+  const url = $('gsUrl').value.trim(), id = sheetIdFrom(url);
+  $('gsPick').hidden = true;
+  if (!id){ gsMsg(t('gsBadUrl'), true); return; }
+  S.sheetUrl = url; saveSettings();
+  gsMsg(t('gsLoading'));
+  try { gsSets = parseSheet(await fetchSheet(id, 'Câu hỏi')); }
+  catch(e){ gsMsg(t('gsFail'), true); return; }
+  const names = Object.keys(gsSets);
+  if (!names.length){ gsMsg(t('gsNone'), true); return; }
+  const sel = $('gsSet'); sel.innerHTML = '';
+  names.forEach(n => { const o = document.createElement('option'); o.value = n; o.textContent = t('gsSetOpt', n, gsSets[n].length); sel.appendChild(o); });
+  if (names.includes(S.sheetSet)) sel.value = S.sheetSet;
+  $('gsPick').hidden = false;
+  gsMsg(t('gsFound', names.length));
+}
+function gsUse(){
+  const name = $('gsSet').value, list = gsSets[name];
+  if (!list || !list.length) return;
+  if (!confirm(t('gsConfirm', name))) return;
+  const byLetter = {}, noLetter = [];
+  list.forEach(q => { if (LETTERS.includes(q.letter)) (byLetter[q.letter] = byLetter[q.letter] || []).push(q); else noLetter.push(q); });
+  const nq = {}; let multi = 0;
+  Object.keys(byLetter).forEach(l => {
+    const arr = byLetter[l]; if (arr.length > 1) multi++;
+    const q = arr[Math.floor(Math.random() * arr.length)];
+    nq[l] = {question:q.question, answer:q.answer, extra:q.extra};
+  });
+  let placed = 0, over = 0;
+  noLetter.forEach(q => { const l = LETTERS.find(x => !nq[x]); if (l){ nq[l] = {question:q.question, answer:q.answer, extra:q.extra}; placed++; } else over++; });
+  Q = nq; saveQuestions(); S.sheetSet = name; saveSettings();
+  edLetter = LETTERS.find(l => nq[l]) || 'A'; renderEdLetters(); loadEd();
+  const n = Object.keys(nq).length;
+  let msg = t('gsDone', n, name);
+  if (multi) msg += ' ' + t('gsExtra', multi);
+  if (placed) msg += ' ' + t('gsNoLetter', placed);
+  if (over) msg += ' ' + t('gsOver', over);
+  gsMsg(msg); toast(t('gsDone', n, name)); SFX.play('correct');
+}
+$('gsLoad').addEventListener('click', gsLoad);
+$('gsUse').addEventListener('click', gsUse);
+$('gsUrl').addEventListener('keydown', e => { e.stopPropagation(); if (e.key === 'Enter') gsLoad(); });
 if (window.matchMedia) matchMedia('(prefers-reduced-motion: reduce)').addEventListener?.('change', applyI18n);
 
 FX.init(); applyI18n(); renderSetup(); updateToolBtns();
