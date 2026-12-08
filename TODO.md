@@ -4,20 +4,28 @@
 (không có)
 
 ## Việc tiếp theo
-1. Chờ giáo viên thử `Exploding-Kittens-Neon.html` (đã đổi sang phong cách PPT hoạt hình) trên máy chiếu và loa thật, rồi góp ý.
-2. Chờ giáo viên: ảnh lá thật cho Defuse, Skip, Nope, Favor, See the Future, Shuffle, Attack và các lá mèo (bỏ vào `cards/` đúng tên, ví dụ `defuse.png`). PPT không có các lá này nên hiện dùng lá tự vẽ.
-3. Chờ giáo viên duyệt 26 câu hỏi mặc định A–Z.
-4. Có thể đổi tên file bỏ chữ "Neon" (hỏi giáo viên trước).
-5. Nối Google Sheet câu hỏi (cần giáo viên tạo Sheet và gửi link).
+1. Chờ giáo viên thử `Exploding-Kittens-Neon.html` trên máy chiếu và loa thật, rồi góp ý.
+2. Chờ giáo viên: ảnh lá thật cho Defuse, Skip, Nope, Favor, See the Future, Shuffle, Attack và các lá mèo (bỏ vào `cards/` đúng tên, ví dụ `defuse.png`).
+3. Chờ giáo viên duyệt 26 câu mặc định A–Z, nay nằm trong Google Sheet (tab Câu hỏi, tick cột Duyệt).
+4. Nối game với Google Sheet: game đọc tab Câu hỏi, chỉ lấy câu đã tick Duyệt, chọn bộ theo cột Tên bộ. Cần giáo viên bật chia sẻ "Ai có link đều xem được".
+5. Có thể đổi tên file bỏ chữ "Neon" (hỏi giáo viên trước).
 6. Phát hành GitHub Pages, viết hướng dẫn PDF tiếng Việt có ảnh.
 7. Chưa làm (chưa duyệt): nhạc nền, lưu lịch sử lớp.
 
 ## Chờ giáo viên quyết định
 - `Exploding_Kittens_Game_Rules.pdf` (luật chơi gốc, có bản quyền) đã lên repo. Đề xuất gỡ khỏi repo và thêm `*.pdf` vào `.gitignore`.
 
+## Google Sheet câu hỏi
+- Link: https://docs.google.com/spreadsheets/d/1-vwPqbRycBRiHu96Nzbvp_W7psmt4XW_pzlEwJdG5BQ/edit
+- Tab `Yêu cầu` (sheetId 0): mỗi dòng một bộ câu hỏi. Cột: Tên bộ, Chủ đề, Độ tuổi, Trình độ, Độ khó, Số câu, Cách giao bài, Ghi chú thêm, Trạng thái. Hàng tiêu đề ở dòng 4.
+- Tab `Câu hỏi` (sheetId 1): Tên bộ, Ô chữ, Câu hỏi, Đáp án, Trình độ, Duyệt (checkbox), Góp ý của giáo viên.
+- Quy trình: GV điền dòng ở tab Yêu cầu, nhắn "tạo câu hỏi". Claude viết câu hỏi, thêm vào tab Câu hỏi (Duyệt = FALSE), đổi Trạng thái thành "Đã tạo, chờ duyệt". GV tick Duyệt hoặc ghi Góp ý; Claude sửa theo góp ý.
+- Game cần một câu cho mỗi chữ A–Z: bộ trên 26 câu thì nhiều câu chung một chữ (cần quyết định cách game chọn).
+
 ## Đã xong
 - Liên kết thư mục với repo GitHub. Tạo skill `context-relay`.
 - Lối chơi đã duyệt: kết hợp ô chữ cái và rút bài, GV điều khiển, 2–6 đội, mỗi lượt liều rút tối đa 1 lá, có Attack và Nope.
+- Bỏ câu hỏi cứu nguy khi rút Mèo nổ: không có Defuse là BÙM ngay (mất nửa điểm).
 - `Exploding-Kittens-Neon.html`:
   - Phong cách PPT hoạt hình (đỏ #99120F, cam #F15F29, vàng #F8DC31).
   - Chọn đội tự do (bấm đội hoặc phím 1–6), nút Kết thúc game giữa chừng.

@@ -413,7 +413,7 @@ const LS_SETTINGS = 'ekNeon.settings.v1', LS_QUESTIONS = 'ekNeon.questions.v1';
 // imgs: pictures tried in cards/ (first that loads wins). Only the first name is the card's own picture;
 // the others are cartoon cats from the teacher's PowerPoint, used until real card pictures are added.
 const CARDS = {
-  'exploding-kitten': {name:'Exploding Kitten', color:'#424242', icon:'kitten', desc:'Use a Defuse or answer the rescue question!', imgs:['exploding-kitten']},
+  'exploding-kitten': {name:'Exploding Kitten', color:'#424242', icon:'kitten', desc:'No Defuse? BOOM!', imgs:['exploding-kitten']},
   'defuse':           {name:'Defuse', color:'#43a047', icon:'defuse', desc:'Keep it. Stops an Exploding Kitten.', hand:'defuse', imgs:['defuse']},
   'skip':             {name:'Skip', color:'#1e88e5', icon:'skip', desc:'Keep it. Skip one forced draw.', hand:'skip', imgs:['skip']},
   'nope':             {name:'Nope', color:'#e53935', icon:'nope', desc:'Keep it. Blocks a Favor or an Attack.', hand:'nope', imgs:['nope']},
@@ -501,7 +501,7 @@ const I18N = {
     helpBody:`<p><b>Each turn:</b> the playing team picks a letter and answers the question out loud. The teacher presses <b>Correct</b> or <b>Wrong</b>. The game suggests the next team in order, but the teacher can click any team (or press <kbd>1</kbd>–<kbd>6</kbd>) to choose who plays.</p>
 <ul><li><b>Correct:</b> +1 point. Then the team chooses <b>Stop</b> (safe) or <b>Draw a card</b> (risky!).</li>
 <li><b>Wrong:</b> the team must draw 1 card.</li>
-<li><b>Exploding Kitten:</b> use a Defuse card, or answer a 10-second rescue question. Wrong or too slow = BOOM: the team keeps only half its points (rounded up). Nobody is knocked out.</li></ul>
+<li><b>Exploding Kitten:</b> use a Defuse card. No Defuse = BOOM right away: the team keeps only half its points (rounded up). Nobody is knocked out.</li></ul>
 <p><b>Cards:</b> Defuse, Skip, Nope stay in the team's hand. Attack makes the next team draw 2 extra cards. Favor takes 1 point from another team. See the Future shows the top 3 cards. Shuffle shuffles the deck. Cat cards give +1 to +3 points.</p>
 <p><b>Keys:</b></p><table><tr><td><kbd>Y</kbd> correct</td><td><kbd>N</kbd> wrong</td><td><kbd>A</kbd> show answer</td></tr>
 <tr><td><kbd>D</kbd> draw</td><td><kbd>S</kbd> stop</td><td><kbd>F</kbd> use Defuse</td></tr>
@@ -530,7 +530,7 @@ const I18N = {
     helpBody:`<p><b>Mỗi lượt:</b> đội đang chơi chọn một ô chữ cái và trả lời miệng. Giáo viên bấm <b>Đúng</b> hoặc <b>Sai</b>. Game gợi ý đội kế tiếp theo thứ tự, nhưng giáo viên có thể bấm vào bất kỳ đội nào (hoặc phím <kbd>1</kbd>–<kbd>6</kbd>) để chọn đội chơi.</p>
 <ul><li><b>Đúng:</b> +1 điểm, rồi đội chọn <b>Dừng</b> (an toàn) hoặc <b>Rút bài</b> (liều!).</li>
 <li><b>Sai:</b> bắt buộc rút 1 lá.</li>
-<li><b>Mèo nổ (Exploding Kitten):</b> dùng lá Defuse, hoặc trả lời câu cứu nguy trong 10 giây. Sai hoặc hết giờ là BÙM: đội chỉ còn một nửa điểm (làm tròn lên). Không loại đội nào.</li></ul>
+<li><b>Mèo nổ (Exploding Kitten):</b> dùng lá Defuse. Không có Defuse là BÙM ngay: đội chỉ còn một nửa điểm (làm tròn lên). Không loại đội nào.</li></ul>
 <p><b>Các lá:</b> Defuse, Skip, Nope giữ trong tay. Attack bắt đội kế tiếp rút thêm 2 lá. Favor lấy 1 điểm của đội khác. See the Future xem 3 lá trên cùng. Shuffle xáo bài. Lá mèo cộng +1 đến +3 điểm.</p>
 <p><b>Phím tắt:</b></p><table><tr><td><kbd>Y</kbd> đúng</td><td><kbd>N</kbd> sai</td><td><kbd>A</kbd> hiện đáp án</td></tr>
 <tr><td><kbd>D</kbd> rút bài</td><td><kbd>S</kbd> dừng</td><td><kbd>F</kbd> dùng Defuse</td></tr>
@@ -1181,32 +1181,15 @@ async function kittenSeq(team, ti, cardDom){
     const ex = $('stageExtra'); ex.innerHTML = ''; ex.appendChild(cardEl('defuse', true));
     await defuseFx(); stageInfo(t('defused')); ex.innerHTML = '';
   } else {
-    const letter = pickRescue();
-    showQuestion(letter, 'rescue', team.name);
-    const r = await choose(t('pRescue', team.name), YN(), {timeout:10000});
-    if (r === 'right'){ $('qPanel').classList.add('good'); SFX.play('correct'); await wait(500); hideQuestion(); await defuseFx(); stageInfo(t('defused')); }
-    else {
-      $('qPanel').classList.add('bad'); $('qAnswer').classList.add('show'); if (r === 'wrong') SFX.play('wrong');
-      await wait(r === 'timeout' ? 900 : 700); hideQuestion();
-      const before = team.score; team.score = Math.ceil(team.score / 2);
-      await boomFx(); renderScores(); stageInfo(t('boomLost', team.name, before - team.score));
-    }
+    // no Defuse = BOOM right away (no rescue question)
+    await wait(500);
+    const before = team.score; team.score = Math.ceil(team.score / 2);
+    await boomFx(); renderScores(); stageInfo(t('boomLost', team.name, before - team.score));
   }
   // kitten goes back into the deck at a random position
   const pos = Math.floor(Math.random() * (G.deck.length + 1));
   G.deck.splice(pos, 0, 'exploding-kitten'); renderPile();
   await wait(1200);
-}
-
-function pickRescue(){
-  const ok = l => hasQ(l) && !G.rescueUsed.includes(l);
-  let pool = LETTERS.filter(l => ok(l) && !G.board.includes(l));
-  if (!pool.length){
-    pool = G.board.filter(l => ok(l) && !G.used.includes(l));
-    if (pool.length){ const l = pool[Math.floor(Math.random()*pool.length)]; G.used.push(l); renderBoard(); renderLimit(); G.rescueUsed.push(l); return l; }
-  }
-  if (!pool.length){ G.rescueUsed = []; pool = LETTERS.filter(hasQ); }
-  const l = pool[Math.floor(Math.random()*pool.length)]; G.rescueUsed.push(l); return l;
 }
 
 function endTurn(){
