@@ -18,6 +18,7 @@ Một lượt của một đội:
 Vì sao chọn cách này: học sinh tự quyết "dừng hay liều", nên trả lời đúng có giá trị thật và lớp luôn hồi hộp. Không loại đội giúp cả lớp tập trung đến cuối.
 
 - [x] Duyệt lối chơi trên (giáo viên duyệt ngày 2026-12-08)
+- [x] Mỗi lượt chỉ được liều rút tối đa 1 lá sau khi trả lời đúng (giáo viên chốt)
 
 ### Lá bài: dùng hình lá bài thật
 
