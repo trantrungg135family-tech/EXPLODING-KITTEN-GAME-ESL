@@ -35,8 +35,8 @@ Các lá dùng tên thật của bộ bài (tên ảnh cần đặt trong `cards
 - [x] **Shuffle** (`shuffle.png`): xáo lại chồng bài
 - [x] **Favor** (`favor.png`): thay cho lá "Steal", đội khác phải cho đội mình 1 điểm
 - [x] **Lá mèo thường** (Tacocat, Cattermelon, Hairy Potato Cat, Beard Cat, Rainbow-Ralphing Cat): thay cho lá "+2/+3 Points", mỗi lá cộng điểm (`tacocat.png`...)
-- [ ] **Attack** (`attack.png`): đội kế tiếp phải rút 2 lá (chưa duyệt)
-- [ ] **Nope** (`nope.png`): chặn một lá hành động của đội khác (chưa duyệt)
+- [x] **Attack** (`attack.png`): đội kế tiếp phải rút 2 lá ở lượt của họ
+- [x] **Nope** (`nope.png`): giữ trong tay, chặn lá Favor hoặc Attack nhắm vào đội mình
 
 ## 2. Hình ảnh và chuyển động
 

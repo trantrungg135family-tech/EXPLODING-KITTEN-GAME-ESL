@@ -5,7 +5,7 @@
 
 ## Việc tiếp theo
 1. Lối chơi đã duyệt. Chờ giáo viên: duyệt mục 2–5 của `PROPOSAL-FX.md`, gửi ảnh các lá bài thật vào `cards/` (không lên GitHub), duyệt tải gói CC0 itch.io.
-2. Làm bản chạy được theo các mục đã duyệt: một file HTML mới, giữ bản cũ để đối chiếu.
+2. Đã có `Exploding-Kittens-Neon.html` (chơi thử 2 đội OK). Chờ giáo viên: thử loa và máy chiếu thật, duyệt 26 câu mặc định A–Z, xác nhận luật "mỗi lượt rút tối đa 1 lá sau khi trả lời đúng". Chưa làm: nhạc nền, mèo linh vật, lịch sử lớp.
 3. Nối Google Sheet câu hỏi (cần giáo viên tạo Sheet và gửi link).
 4. Phát hành GitHub Pages, viết hướng dẫn PDF.
 
