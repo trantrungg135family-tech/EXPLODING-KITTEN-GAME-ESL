@@ -4,7 +4,7 @@
 - Làm lại game Exploding Kittens: arcade neon, hiệu ứng, âm thanh. Đề xuất ở `PROPOSAL-FX.md`.
 
 ## Việc tiếp theo
-1. Chờ giáo viên duyệt `PROPOSAL-FX.md` (mục 1 Lối chơi trước).
+1. Lối chơi đã duyệt. Chờ giáo viên: duyệt mục 2–5 của `PROPOSAL-FX.md`, gửi ảnh các lá bài thật vào `cards/` (không lên GitHub), duyệt tải gói CC0 itch.io.
 2. Làm bản chạy được theo các mục đã duyệt: một file HTML mới, giữ bản cũ để đối chiếu.
 3. Nối Google Sheet câu hỏi (cần giáo viên tạo Sheet và gửi link).
 4. Phát hành GitHub Pages, viết hướng dẫn PDF.

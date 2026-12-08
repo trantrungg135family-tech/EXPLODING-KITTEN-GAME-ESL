@@ -17,17 +17,26 @@ Một lượt của một đội:
 
 Vì sao chọn cách này: học sinh tự quyết "dừng hay liều", nên trả lời đúng có giá trị thật và lớp luôn hồi hộp. Không loại đội giúp cả lớp tập trung đến cuối.
 
-- [ ] Duyệt lối chơi trên (hoặc ghi chỗ muốn đổi)
+- [x] Duyệt lối chơi trên (giáo viên duyệt ngày 2026-12-08)
 
-Các lá bài trong chồng (tên tiếng Anh để học sinh học từ luôn):
+### Lá bài: dùng hình lá bài thật
 
-- [ ] **Exploding Kitten**: mèo nổ, số lá bằng số đội trừ 1
-- [ ] **Defuse**: giữ trong tay để gỡ bom
-- [ ] **+2 / +3 Points**: cộng điểm
-- [ ] **Skip**: bỏ qua lần rút bắt buộc tiếp theo
-- [ ] **Steal**: lấy 1 điểm của đội khác
-- [ ] **See the Future**: xem trước 3 lá trên cùng (chỉ đội đó nhìn, giáo viên che màn hình)
-- [ ] **Shuffle**: xáo lại chồng bài
+Giáo viên muốn ưu tiên hình lá bài thật của Exploding Kittens. Hình bài thật có bản quyền, nên:
+- Ảnh bài thật để trong thư mục `cards/` cạnh file game. Thư mục này **không đưa lên GitHub** (có trong `.gitignore`).
+- Mở game bằng file trên máy có thư mục `cards/` → hiện bài thật.
+- Mở bằng link web (GitHub Pages) → không có ảnh thật, game tự dùng bài neon tự vẽ.
+
+Các lá dùng tên thật của bộ bài (tên ảnh cần đặt trong `cards/`):
+
+- [x] **Exploding Kitten** (`exploding-kitten.png`): mèo nổ, số lá bằng số đội trừ 1
+- [x] **Defuse** (`defuse.png`): giữ trong tay để gỡ bom
+- [x] **Skip** (`skip.png`): bỏ qua lần rút bắt buộc tiếp theo
+- [x] **See the Future** (`see-the-future.png`): xem trước 3 lá trên cùng
+- [x] **Shuffle** (`shuffle.png`): xáo lại chồng bài
+- [x] **Favor** (`favor.png`): thay cho lá "Steal", đội khác phải cho đội mình 1 điểm
+- [x] **Lá mèo thường** (Tacocat, Cattermelon, Hairy Potato Cat, Beard Cat, Rainbow-Ralphing Cat): thay cho lá "+2/+3 Points", mỗi lá cộng điểm (`tacocat.png`...)
+- [ ] **Attack** (`attack.png`): đội kế tiếp phải rút 2 lá (chưa duyệt)
+- [ ] **Nope** (`nope.png`): chặn một lá hành động của đội khác (chưa duyệt)
 
 ## 2. Hình ảnh và chuyển động
 
