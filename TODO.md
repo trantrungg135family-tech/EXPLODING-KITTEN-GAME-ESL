@@ -26,7 +26,8 @@
 - Liên kết thư mục với repo GitHub. Tạo skill `context-relay`.
 - Lối chơi đã duyệt: kết hợp ô chữ cái và rút bài, GV điều khiển, 2–6 đội, mỗi lượt liều rút tối đa 1 lá, có Attack và Nope.
 - Cửa sổ Câu hỏi có khung "Lấy câu hỏi từ Google Sheet": Tải, chọn bộ, Dùng bộ này. Đã thử với dữ liệu giả.
-- Bỏ câu hỏi cứu nguy khi rút Mèo nổ: không có Defuse là BÙM ngay (mất nửa điểm).
+- Bỏ câu hỏi cứu nguy khi rút Mèo nổ: không có Defuse là BÙM ngay, luôn trừ 3 điểm (hằng số `BOOM_PENALTY`, không xuống dưới 0).
+- Attack: đội kế tiếp bốc ngay 2 lá trong lượt của đội đánh, không phải trả lời câu hỏi trước (vẫn dùng được Skip, Nope).
 - `Exploding-Kittens-Neon.html`:
   - Phong cách PPT hoạt hình (đỏ #99120F, cam #F15F29, vàng #F8DC31).
   - Chọn đội tự do (bấm đội hoặc phím 1–6), nút Kết thúc game giữa chừng.

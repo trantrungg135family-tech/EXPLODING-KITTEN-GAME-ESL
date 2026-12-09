@@ -431,7 +431,7 @@ const CARDS = {
   'defuse':           {name:'Defuse', color:'#43a047', icon:'defuse', desc:'Keep it. Stops an Exploding Kitten.', hand:'defuse', imgs:['defuse']},
   'skip':             {name:'Skip', color:'#1e88e5', icon:'skip', desc:'Keep it. Skip one forced draw.', hand:'skip', imgs:['skip']},
   'nope':             {name:'Nope', color:'#e53935', icon:'nope', desc:'Keep it. Blocks a Favor or an Attack.', hand:'nope', imgs:['nope']},
-  'attack':           {name:'Attack', color:'#fb8c00', icon:'attack', desc:'The next team must draw 2 extra cards.', imgs:['attack','cat-grenade']},
+  'attack':           {name:'Attack', color:'#fb8c00', icon:'attack', desc:'The next team must draw 2 cards right now.', imgs:['attack','cat-grenade']},
   'favor':            {name:'Favor', color:'#ec407a', icon:'favor', desc:'Pick a team. They give you 1 point.', imgs:['favor']},
   'see-the-future':   {name:'See the Future', color:'#8e24aa', icon:'eye', desc:'Peek at the top 3 cards of the deck.', imgs:['see-the-future']},
   'shuffle':          {name:'Shuffle', color:'#795548', icon:'shuffle', desc:'Shuffle the deck.', imgs:['shuffle']},
@@ -502,7 +502,7 @@ const I18N = {
     turnOf:'Turn: {0}', turnTag:'PLAYING', pPick:'{0}: pick a letter! (click another team or press 1–6 to change)', pAnswer:'{0} is answering…', pMustDraw:'{0} must draw {1} card(s).', drawN:'Draw ({0} left)', useSkip:'Use Skip (×{0})',
     pStopOrDraw:'{0}: +1! Stop safely or draw a card?', stop:'Stop', draw:'Draw a card', pUseDefuse:'{0} has a Defuse card!', useDefuse:'Use Defuse (×{0})',
     pRescue:'{0}: rescue question, 10 seconds!', kittenDrawn:'Exploding Kitten!', defused:'Defused! The kitten goes back into the deck.', boomLost:'BOOM! {0} loses {1} point(s).',
-    gotHand:'{0} keeps {1}!', attackOn:'Attack! {0} must draw 2 extra cards on their turn.', pNopeAttack:'{0}: use Nope to block the Attack?', pNopeFavor:'{0}: use Nope to block the Favor?',
+    gotHand:'{0} keeps {1}!', attackOn:'Attack! {0} must draw 2 cards right now.', pNopeAttack:'{0}: use Nope to block the Attack?', pNopeFavor:'{0}: use Nope to block the Favor?',
     useNope:'Use Nope', noNope:'No', noped:'NOPE! {0} blocked it.', pFavor:'{0}: choose a team to give you 1 point.', favorGive:'{0} gives 1 point to {1}.', favorEmpty:'{0} has no points to give.',
     future:'Top 3 cards (left = next):', ok:'OK', shuffled:'The deck has been shuffled!', catPts:'{0}: +{1}!', reshuffle:'Deck empty: the discard pile is shuffled back in.',
     skipped:'Skip used: one less card to draw.', nextTurn:'{0}\'s turn!', lastTurn:'Time is up! Finish this turn.', undone:'Undone: back to the start of that turn.', nothingUndo:'Nothing to undo.',
@@ -516,8 +516,8 @@ const I18N = {
     helpBody:`<p><b>Each turn:</b> the playing team picks a letter and answers the question out loud. The teacher presses <b>Correct</b> or <b>Wrong</b>. The game suggests the next team in order, but the teacher can click any team (or press <kbd>1</kbd>–<kbd>6</kbd>) to choose who plays.</p>
 <ul><li><b>Correct:</b> +1 point. Then the team chooses <b>Stop</b> (safe) or <b>Draw a card</b> (risky!).</li>
 <li><b>Wrong:</b> the team must draw 1 card.</li>
-<li><b>Exploding Kitten:</b> use a Defuse card. No Defuse = BOOM right away: the team keeps only half its points (rounded up). Nobody is knocked out.</li></ul>
-<p><b>Cards:</b> Defuse, Skip, Nope stay in the team's hand. Attack makes the next team draw 2 extra cards. Favor takes 1 point from another team. See the Future shows the top 3 cards. Shuffle shuffles the deck. Cat cards give +1 to +3 points.</p>
+<li><b>Exploding Kitten:</b> use a Defuse card. No Defuse = BOOM right away: the team loses 3 points (never below 0). Nobody is knocked out.</li></ul>
+<p><b>Cards:</b> Defuse, Skip, Nope stay in the team's hand. Attack makes the next team draw 2 cards right away. Favor takes 1 point from another team. See the Future shows the top 3 cards. Shuffle shuffles the deck. Cat cards give +1 to +3 points.</p>
 <p><b>Keys:</b></p><table><tr><td><kbd>Y</kbd> correct</td><td><kbd>N</kbd> wrong</td><td><kbd>A</kbd> show answer</td></tr>
 <tr><td><kbd>D</kbd> draw</td><td><kbd>S</kbd> stop</td><td><kbd>F</kbd> use Defuse</td></tr>
 <tr><td><kbd>K</kbd> use Skip</td><td><kbd>Z</kbd> undo turn</td><td><kbd>H</kbd> hide controls</td></tr>
@@ -532,7 +532,7 @@ const I18N = {
     turnOf:'Lượt: {0}', turnTag:'ĐANG CHƠI', pPick:'{0}: chọn một ô chữ cái! (bấm đội khác hoặc phím 1–6 để đổi)', pAnswer:'{0} đang trả lời…', pMustDraw:'{0} phải rút {1} lá.', drawN:'Rút bài (còn {0})', useSkip:'Dùng Skip (×{0})',
     pStopOrDraw:'{0}: +1! Dừng an toàn hay rút bài?', stop:'Dừng', draw:'Rút bài', pUseDefuse:'{0} có lá Defuse!', useDefuse:'Dùng Defuse (×{0})',
     pRescue:'{0}: câu cứu nguy, 10 giây!', kittenDrawn:'Mèo nổ!', defused:'Gỡ bom thành công! Mèo được nhét lại vào chồng bài.', boomLost:'BÙM! {0} mất {1} điểm.',
-    gotHand:'{0} giữ lá {1}!', attackOn:'Attack! {0} phải rút thêm 2 lá ở lượt của mình.', pNopeAttack:'{0}: dùng Nope để chặn Attack?', pNopeFavor:'{0}: dùng Nope để chặn Favor?',
+    gotHand:'{0} giữ lá {1}!', attackOn:'Attack! {0} phải bốc ngay 2 lá.', pNopeAttack:'{0}: dùng Nope để chặn Attack?', pNopeFavor:'{0}: dùng Nope để chặn Favor?',
     useNope:'Dùng Nope', noNope:'Không', noped:'NOPE! {0} đã chặn.', pFavor:'{0}: chọn đội phải cho mình 1 điểm.', favorGive:'{0} cho {1} 1 điểm.', favorEmpty:'{0} không còn điểm để cho.',
     future:'3 lá trên cùng (bên trái = lá rút tiếp theo):', ok:'OK', shuffled:'Đã xáo chồng bài!', catPts:'{0}: +{1}!', reshuffle:'Hết bài: xáo lại phần bài đã bỏ.',
     skipped:'Đã dùng Skip: bớt 1 lá phải rút.', nextTurn:'Lượt của {0}!', lastTurn:'Hết giờ! Chơi nốt lượt này.', undone:'Đã hoàn tác về đầu lượt đó.', nothingUndo:'Không có gì để hoàn tác.',
@@ -546,8 +546,8 @@ const I18N = {
     helpBody:`<p><b>Mỗi lượt:</b> đội đang chơi chọn một ô chữ cái và trả lời miệng. Giáo viên bấm <b>Đúng</b> hoặc <b>Sai</b>. Game gợi ý đội kế tiếp theo thứ tự, nhưng giáo viên có thể bấm vào bất kỳ đội nào (hoặc phím <kbd>1</kbd>–<kbd>6</kbd>) để chọn đội chơi.</p>
 <ul><li><b>Đúng:</b> +1 điểm, rồi đội chọn <b>Dừng</b> (an toàn) hoặc <b>Rút bài</b> (liều!).</li>
 <li><b>Sai:</b> bắt buộc rút 1 lá.</li>
-<li><b>Mèo nổ (Exploding Kitten):</b> dùng lá Defuse. Không có Defuse là BÙM ngay: đội chỉ còn một nửa điểm (làm tròn lên). Không loại đội nào.</li></ul>
-<p><b>Các lá:</b> Defuse, Skip, Nope giữ trong tay. Attack bắt đội kế tiếp rút thêm 2 lá. Favor lấy 1 điểm của đội khác. See the Future xem 3 lá trên cùng. Shuffle xáo bài. Lá mèo cộng +1 đến +3 điểm.</p>
+<li><b>Mèo nổ (Exploding Kitten):</b> dùng lá Defuse. Không có Defuse là BÙM ngay: đội bị trừ 3 điểm (không xuống dưới 0). Không loại đội nào.</li></ul>
+<p><b>Các lá:</b> Defuse, Skip, Nope giữ trong tay. Attack bắt đội kế tiếp bốc ngay 2 lá. Favor lấy 1 điểm của đội khác. See the Future xem 3 lá trên cùng. Shuffle xáo bài. Lá mèo cộng +1 đến +3 điểm.</p>
 <p><b>Phím tắt:</b></p><table><tr><td><kbd>Y</kbd> đúng</td><td><kbd>N</kbd> sai</td><td><kbd>A</kbd> hiện đáp án</td></tr>
 <tr><td><kbd>D</kbd> rút bài</td><td><kbd>S</kbd> dừng</td><td><kbd>F</kbd> dùng Defuse</td></tr>
 <tr><td><kbd>K</kbd> dùng Skip</td><td><kbd>Z</kbd> hoàn tác lượt</td><td><kbd>H</kbd> ẩn bảng điều khiển</td></tr>
@@ -574,6 +574,7 @@ function applyI18n(){
    ========================================================= */
 function lsGet(k){ try{ return JSON.parse(localStorage.getItem(k)); }catch(e){ return null; } }
 function lsSet(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+const BOOM_PENALTY = 3;   // points lost when a team explodes (same every time)
 const DEFAULT_SHEET = 'https://docs.google.com/spreadsheets/d/1-vwPqbRycBRiHu96Nzbvp_W7psmt4XW_pzlEwJdG5BQ/edit';
 const DEFAULT_SETTINGS = {sheetUrl:DEFAULT_SHEET, sheetSet:'', lang:'vi', count:2, teams:[], mode:'tiles', tiles:16, minutes:30, sound:true, voice:false, forceFx:false};
 let S = Object.assign({}, DEFAULT_SETTINGS, lsGet(LS_SETTINGS) || {});
@@ -1145,7 +1146,24 @@ async function resolveCard(id, team, ti){
     SFX.play('attack'); shakeScreen(8, 350); stageInfo(t('attackOn', nt.name));
     await wait(700);
     if (await askNope(nt, 'pNopeAttack')) return;
-    nt.debt += 2; renderScores(); await wait(500); return;
+    await wait(500);
+    // the attacked team draws 2 cards right now (no question first); Skip still cancels one draw
+    let left = 2;
+    while (left > 0){
+      const opts = [{key:'d', label:t('drawN', left), value:'draw', cls:'hot'}];
+      if (nt.hand.skip > 0) opts.push({key:'k', label:t('useSkip', nt.hand.skip), value:'skip', cls:'cyan'});
+      const c = await choose(t('pMustDraw', nt.name, left), opts);
+      left--;
+      if (c === 'skip'){
+        nt.hand.skip--; G.discard.push('skip');
+        SFX.play('skip'); toast(t('skipped')); renderScores(); renderPile();
+        $('stageSlot').innerHTML = ''; $('stageSlot').appendChild(cardEl('skip', true)); stageInfo(t('skipped'));
+        await wait(600);
+        continue;
+      }
+      await drawCard(nt, ni);
+    }
+    renderScores(); return;
   }
   if (id === 'favor'){
     const opts = G.teams.map((tm, i) => ({key:String(i+1), label:tm.name, value:i, cls:'pink'})).filter(o => o.value !== ti);
@@ -1200,7 +1218,7 @@ async function kittenSeq(team, ti, cardDom){
   } else {
     // no Defuse = BOOM right away (no rescue question)
     await wait(500);
-    const before = team.score; team.score = Math.ceil(team.score / 2);
+    const before = team.score; team.score = Math.max(0, team.score - BOOM_PENALTY);
     await boomFx(); renderScores(); stageInfo(t('boomLost', team.name, before - team.score));
   }
   // kitten goes back into the deck at a random position
