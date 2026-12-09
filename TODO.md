@@ -25,6 +25,7 @@
 - Lối chơi đã duyệt: kết hợp ô chữ cái và rút bài, GV điều khiển, 2–6 đội, mỗi lượt liều rút tối đa 1 lá, có Attack và Nope.
 - Cửa sổ Câu hỏi có khung "Lấy câu hỏi từ Google Sheet": Tải, chọn bộ, Dùng bộ này. Sheet đã chia sẻ công khai, GV đã duyệt 26 câu A–Z, đã tải thử thành công.
 - Bỏ câu hỏi cứu nguy khi rút Mèo nổ: không có Defuse là BÙM ngay, luôn trừ 3 điểm (hằng số `BOOM_PENALTY`, không xuống dưới 0).
+- Rare Card (giống slide PPT): 1 lá trong chồng bài. Lấy 5 điểm, hoặc lật: Change Points (đổi điểm với đội tự chọn) / Lose All Points (mất hết điểm), 50/50. Chưa có ảnh lá thật (`rare.png`, `change-points.png`, `lose-all.png`).
 - Attack: đội kế tiếp bốc ngay 2 lá trong lượt của đội đánh, không phải trả lời câu hỏi trước (vẫn dùng được Skip, Nope).
 - `Exploding-Kittens-Neon.html`:
   - Phong cách PPT hoạt hình (đỏ #99120F, cam #F15F29, vàng #F8DC31).

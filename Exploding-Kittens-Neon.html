@@ -439,7 +439,11 @@ const CARDS = {
   'cattermelon':      {name:'Cattermelon', color:'#66bb6a', icon:'melon', pts:1, desc:'A lucky cat! +1 point.', imgs:['cattermelon','cat-avocado']},
   'hairy-potato-cat': {name:'Hairy Potato Cat', color:'#a1887f', icon:'potato', pts:2, desc:'A lucky cat! +2 points.', imgs:['hairy-potato-cat','cat-underpants']},
   'beard-cat':        {name:'Beard Cat', color:'#29b6f6', icon:'beard', pts:2, desc:'A lucky cat! +2 points.', imgs:['beard-cat','cat-dynamite']},
-  'rainbow-ralphing-cat': {name:'Rainbow-Ralphing Cat', color:'#ab47bc', icon:'rainbow', pts:3, desc:'A lucky cat! +3 points.', imgs:['rainbow-ralphing-cat','cat-fire-eyes']}
+  'rainbow-ralphing-cat': {name:'Rainbow-Ralphing Cat', color:'#ab47bc', icon:'rainbow', pts:3, desc:'A lucky cat! +3 points.', imgs:['rainbow-ralphing-cat','cat-fire-eyes']},
+  'rare':             {name:'Rare Card', color:'#F8DC31', icon:'star', desc:'Take 5 points, or reveal it!', imgs:['rare']},
+  // rare cards: never in the deck, only revealed from a Rare Card
+  'change-points':    {name:'Change Points', color:'#1e88e5', icon:'swap', desc:'Swap points with a team you choose.', imgs:['change-points']},
+  'lose-all':         {name:'Lose All Points', color:'#212121', icon:'zero', desc:'Your team loses all its points.', imgs:['lose-all']}
 };
 const HEAD = '<path fill="#fff" d="M22 46 L27 16 L42 31 Q50 28 58 31 L73 16 L78 46 Q84 68 68 79 Q50 88 32 79 Q16 68 22 46Z"/><circle fill="#111" cx="40" cy="51" r="5"/><circle fill="#111" cx="60" cy="51" r="5"/><circle fill="#fff" stroke="none" cx="41.5" cy="49.5" r="1.6"/><circle fill="#fff" stroke="none" cx="61.5" cy="49.5" r="1.6"/><path d="M45 63 Q50 68 55 63"/>';
 const ICONS = {
@@ -449,6 +453,9 @@ const ICONS = {
   nope: '<circle fill="#fff" cx="50" cy="50" r="36"/><path d="M25 25 L75 75" stroke-width="9"/>',
   attack: '<path fill="#ffeb3b" d="M56 8 L24 56 L47 56 L40 92 L76 40 L53 40 Z"/>',
   favor: '<path fill="#fff" d="M50 86 L18 53 Q5 35 21 22 Q38 11 50 31 Q62 11 79 22 Q95 35 82 53 Z"/>',
+  star: '<path fill="#fff" d="M50 6 L62 38 L96 38 L68 58 L79 92 L50 72 L21 92 L32 58 L4 38 L38 38Z"/>',
+  swap: '<path d="M14 34 L80 34" stroke-width="8"/><path fill="#fff" d="M72 18 L94 34 L72 50 Z"/><path d="M86 68 L20 68" stroke-width="8"/><path fill="#fff" d="M28 52 L6 68 L28 84 Z"/>',
+  zero: '<ellipse fill="#fff" cx="50" cy="50" rx="26" ry="36"/><ellipse cx="50" cy="50" rx="12" ry="22"/><path d="M16 86 L84 14" stroke="#e53935" stroke-width="9"/>',
   eye: '<path fill="#fff" d="M6 50 Q50 8 94 50 Q50 92 6 50Z"/><circle fill="#7e57c2" cx="50" cy="50" r="14"/><circle fill="#111" cx="50" cy="50" r="5"/>',
   shuffle: '<path d="M8 30 L34 30 L64 70 L88 70 M8 70 L34 70 L64 30 L88 30" stroke-width="7"/><path fill="#fff" d="M78 18 L94 30 L78 42 Z M78 58 L94 70 L78 82 Z"/>',
   taco: '<path fill="#ffca28" d="M6 96 Q50 50 94 96 Z"/>' + HEAD,
@@ -503,7 +510,7 @@ const I18N = {
     pStopOrDraw:'{0}: +1! Stop safely or draw a card?', stop:'Stop', draw:'Draw a card', pUseDefuse:'{0} has a Defuse card!', useDefuse:'Use Defuse (×{0})',
     pRescue:'{0}: rescue question, 10 seconds!', kittenDrawn:'Exploding Kitten!', defused:'Defused! The kitten goes back into the deck.', boomLost:'BOOM! {0} loses {1} point(s).',
     gotHand:'{0} keeps {1}!', attackOn:'Attack! {0} must draw 2 cards right now.', pNopeAttack:'{0}: use Nope to block the Attack?', pNopeFavor:'{0}: use Nope to block the Favor?',
-    useNope:'Use Nope', noNope:'No', noped:'NOPE! {0} blocked it.', pFavor:'{0}: choose a team to give you 1 point.', favorGive:'{0} gives 1 point to {1}.', favorEmpty:'{0} has no points to give.',
+    useNope:'Use Nope', noNope:'No', noped:'NOPE! {0} blocked it.', pFavor:'{0}: choose a team to give you 1 point.', favorGive:'{0} gives 1 point to {1}.', favorEmpty:'{0} has no points to give.', rareFound:'You found a RARE CARD!', pRare:'{0}: take 5 points, or reveal the card?', rareTake:'Take 5 points', rareReveal:'Reveal it', rareTook:'{0} takes 5 points.', pSwap:'{0}: choose a team to swap points with.', swapped:'{0} and {1} swapped points!', loseAll:'{0} loses ALL points!',
     future:'Top 3 cards (left = next):', ok:'OK', shuffled:'The deck has been shuffled!', catPts:'{0}: +{1}!', reshuffle:'Deck empty: the discard pile is shuffled back in.',
     skipped:'Skip used: one less card to draw.', nextTurn:'{0}\'s turn!', lastTurn:'Time is up! Finish this turn.', undone:'Undone: back to the start of that turn.', nothingUndo:'Nothing to undo.',
     deck:'Deck', discard:'Discard', cardsLeft:'{0} cards', tilesInfo:'Tiles left: {0}', timeInfo:'⏱ {0} · tiles left: {1}', champions:'Champions', playAgain:'Play again', backSetup:'Back to setup', pts:'pts',
@@ -517,7 +524,7 @@ const I18N = {
 <ul><li><b>Correct:</b> +1 point. Then the team chooses <b>Stop</b> (safe) or <b>Draw a card</b> (risky!).</li>
 <li><b>Wrong:</b> the team must draw 1 card.</li>
 <li><b>Exploding Kitten:</b> use a Defuse card. No Defuse = BOOM right away: the team loses 3 points (never below 0). Nobody is knocked out.</li></ul>
-<p><b>Cards:</b> Defuse, Skip, Nope stay in the team's hand. Attack makes the next team draw 2 cards right away. Favor takes 1 point from another team. See the Future shows the top 3 cards. Shuffle shuffles the deck. Cat cards give +1 to +3 points.</p>
+<p><b>Cards:</b> Defuse, Skip, Nope stay in the team's hand. Attack makes the next team draw 2 cards right away. Favor takes 1 point from another team. See the Future shows the top 3 cards. Shuffle shuffles the deck. Cat cards give +1 to +3 points. Rare Card (only 1 in the deck): take 5 points, or reveal it: Change Points (swap points with a team you choose) or Lose All Points.</p>
 <p><b>Keys:</b></p><table><tr><td><kbd>Y</kbd> correct</td><td><kbd>N</kbd> wrong</td><td><kbd>A</kbd> show answer</td></tr>
 <tr><td><kbd>D</kbd> draw</td><td><kbd>S</kbd> stop</td><td><kbd>F</kbd> use Defuse</td></tr>
 <tr><td><kbd>K</kbd> use Skip</td><td><kbd>Z</kbd> undo turn</td><td><kbd>H</kbd> hide controls</td></tr>
@@ -533,7 +540,7 @@ const I18N = {
     pStopOrDraw:'{0}: +1! Dừng an toàn hay rút bài?', stop:'Dừng', draw:'Rút bài', pUseDefuse:'{0} có lá Defuse!', useDefuse:'Dùng Defuse (×{0})',
     pRescue:'{0}: câu cứu nguy, 10 giây!', kittenDrawn:'Mèo nổ!', defused:'Gỡ bom thành công! Mèo được nhét lại vào chồng bài.', boomLost:'BÙM! {0} mất {1} điểm.',
     gotHand:'{0} giữ lá {1}!', attackOn:'Attack! {0} phải bốc ngay 2 lá.', pNopeAttack:'{0}: dùng Nope để chặn Attack?', pNopeFavor:'{0}: dùng Nope để chặn Favor?',
-    useNope:'Dùng Nope', noNope:'Không', noped:'NOPE! {0} đã chặn.', pFavor:'{0}: chọn đội phải cho mình 1 điểm.', favorGive:'{0} cho {1} 1 điểm.', favorEmpty:'{0} không còn điểm để cho.',
+    useNope:'Dùng Nope', noNope:'Không', noped:'NOPE! {0} đã chặn.', pFavor:'{0}: chọn đội phải cho mình 1 điểm.', favorGive:'{0} cho {1} 1 điểm.', favorEmpty:'{0} không còn điểm để cho.', rareFound:'Lá hiếm!', pRare:'{0}: lấy 5 điểm, hay lật lá hiếm?', rareTake:'Lấy 5 điểm', rareReveal:'Lật lá', rareTook:'{0} lấy 5 điểm.', pSwap:'{0}: chọn đội để đổi điểm.', swapped:'{0} và {1} đã đổi điểm cho nhau!', loseAll:'{0} mất HẾT điểm!',
     future:'3 lá trên cùng (bên trái = lá rút tiếp theo):', ok:'OK', shuffled:'Đã xáo chồng bài!', catPts:'{0}: +{1}!', reshuffle:'Hết bài: xáo lại phần bài đã bỏ.',
     skipped:'Đã dùng Skip: bớt 1 lá phải rút.', nextTurn:'Lượt của {0}!', lastTurn:'Hết giờ! Chơi nốt lượt này.', undone:'Đã hoàn tác về đầu lượt đó.', nothingUndo:'Không có gì để hoàn tác.',
     deck:'Chồng bài', discard:'Bài đã bỏ', cardsLeft:'{0} lá', tilesInfo:'Còn {0} ô', timeInfo:'⏱ {0} · còn {1} ô', champions:'Vinh danh', playAgain:'Chơi lại', backSetup:'Về cài đặt', pts:'điểm',
@@ -547,7 +554,7 @@ const I18N = {
 <ul><li><b>Đúng:</b> +1 điểm, rồi đội chọn <b>Dừng</b> (an toàn) hoặc <b>Rút bài</b> (liều!).</li>
 <li><b>Sai:</b> bắt buộc rút 1 lá.</li>
 <li><b>Mèo nổ (Exploding Kitten):</b> dùng lá Defuse. Không có Defuse là BÙM ngay: đội bị trừ 3 điểm (không xuống dưới 0). Không loại đội nào.</li></ul>
-<p><b>Các lá:</b> Defuse, Skip, Nope giữ trong tay. Attack bắt đội kế tiếp bốc ngay 2 lá. Favor lấy 1 điểm của đội khác. See the Future xem 3 lá trên cùng. Shuffle xáo bài. Lá mèo cộng +1 đến +3 điểm.</p>
+<p><b>Các lá:</b> Defuse, Skip, Nope giữ trong tay. Attack bắt đội kế tiếp bốc ngay 2 lá. Favor lấy 1 điểm của đội khác. See the Future xem 3 lá trên cùng. Shuffle xáo bài. Lá mèo cộng +1 đến +3 điểm. Lá hiếm (chỉ 1 lá): lấy 5 điểm, hoặc lật lá: Change Points (đổi điểm với đội tự chọn) hoặc Lose All Points (mất hết điểm).</p>
 <p><b>Phím tắt:</b></p><table><tr><td><kbd>Y</kbd> đúng</td><td><kbd>N</kbd> sai</td><td><kbd>A</kbd> hiện đáp án</td></tr>
 <tr><td><kbd>D</kbd> rút bài</td><td><kbd>S</kbd> dừng</td><td><kbd>F</kbd> dùng Defuse</td></tr>
 <tr><td><kbd>K</kbd> dùng Skip</td><td><kbd>Z</kbd> hoàn tác lượt</td><td><kbd>H</kbd> ẩn bảng điều khiển</td></tr>
@@ -882,7 +889,7 @@ function buildDeck(nTeams){
   const d = [];
   const add = (id, n) => { for (let i=0;i<n;i++) d.push(id); };
   add('exploding-kitten', Math.max(1, nTeams-1));
-  add('defuse',2); add('skip',3); add('nope',2); add('attack',2); add('favor',2); add('see-the-future',2); add('shuffle',1);
+  add('defuse',2); add('skip',3); add('nope',2); add('attack',2); add('favor',2); add('see-the-future',2); add('shuffle',1); add('rare',1);
   ['tacocat','cattermelon','hairy-potato-cat','beard-cat','rainbow-ralphing-cat'].forEach(id => add(id,2));
   return shuffle(d);
 }
@@ -1164,6 +1171,34 @@ async function resolveCard(id, team, ti){
       await drawCard(nt, ni);
     }
     renderScores(); return;
+  }
+  if (id === 'rare'){
+    SFX.play('win'); stageInfo(t('rareFound'));
+    FX.burst(centerOf(cardDom).x, centerOf(cardDom).y, ['#F8DC31','#ffffff','#F15F29'], 80, 9);
+    await wait(600);
+    const c2 = await choose(t('pRare', team.name), [{key:'t', label:t('rareTake'), value:'take', cls:'good'}, {key:'r', label:t('rareReveal'), value:'reveal', cls:'hot'}]);
+    if (c2 === 'take'){
+      team.score += 5; SFX.play('coin'); stageInfo(t('rareTook', team.name));
+      await guard(flyPoints('+5', centerOf(cardDom), ti, '#F8DC31'));
+      renderScores(); bumpScore(ti); await wait(500); return;
+    }
+    // reveal: 50/50 Change Points or Lose All Points
+    const hid = Math.random() < 0.5 ? 'change-points' : 'lose-all';
+    const ex = $('stageExtra'); ex.innerHTML = '';
+    const rc = cardEl(hid, false); ex.appendChild(rc);
+    SFX.play('flip'); await wait(300); rc.classList.add('up'); await wait(900);
+    if (hid === 'lose-all'){
+      SFX.play('wrong'); shakeScreen(14, 500); flashScreen('#000', .5, 500); edgeFlash('bad');
+      team.score = 0; renderScores(); stageInfo(t('loseAll', team.name));
+      await wait(1400); ex.innerHTML = ''; return;
+    }
+    const others = G.teams.map((tm, i) => ({key:String(i+1), label:tm.name + ' (' + tm.score + ')', value:i, cls:'pink'})).filter(o => o.value !== ti);
+    const tgi = await choose(t('pSwap', team.name), others);
+    const tg = G.teams[tgi];
+    [team.score, tg.score] = [tg.score, team.score];
+    SFX.play('shuffle'); renderScores(); bumpScore(ti); bumpScore(tgi);
+    stageInfo(t('swapped', team.name, tg.name));
+    await wait(1400); ex.innerHTML = ''; return;
   }
   if (id === 'favor'){
     const opts = G.teams.map((tm, i) => ({key:String(i+1), label:tm.name, value:i, cls:'pink'})).filter(o => o.value !== ti);
