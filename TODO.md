@@ -38,3 +38,4 @@
 ## Ghi chú bàn giao
 - Người dùng giao tiếp bằng tiếng Việt. Đọc `docs/QUY-TRINH-LAM-GAME.md` trước khi làm.
 - Phiên phụ `ek-neon-game` (local_ad024a66-adcb-4187-a201-f2c075f873a1) đã làm file game, nắm rõ code: gửi việc sửa game cho phiên đó.
+- Phiên phụ `ek-cau-hoi` (local_b72cb14a-e3ce-4e1f-b912-e31819f65a85): giáo viên gõ yêu cầu câu hỏi ở đó, phiên đó ghi vào Google Sheet. Gửi việc tạo/sửa câu hỏi cho phiên đó.
