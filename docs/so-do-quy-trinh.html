@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quy trình game Exploding Kittens</title>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --color-paper:  #fff8ec;
+      --color-ink:    #2b1b1b;
+      --color-muted:  #6a4a44;
+      --color-accent: #99120f;
+      --font-sans:    'Be Vietnam Pro', 'Segoe UI', Arial, sans-serif;
+      --font-serif:   'Noto Serif', 'Times New Roman', serif;
+    }
+    body { font-family: var(--font-sans); background: var(--color-paper); color: var(--color-ink); padding: 3rem 2rem; }
+    .frame { max-width: 1100px; margin: 0 auto; }
+    .diagram-container { width: 100%; overflow-x: auto; }
+    .eyebrow { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--color-muted); margin-bottom: 0.5rem; }
+    h1 { font-family: var(--font-serif); font-size: 2rem; font-weight: 400; letter-spacing: -0.01em; line-height: 1.2; margin-bottom: 0.6rem; }
+    h2 { font-family: var(--font-serif); font-size: 1.4rem; font-weight: 400; margin: 2.6rem 0 0.4rem; }
+    p.lead { color: var(--color-muted); line-height: 1.55; max-width: 760px; margin-bottom: 1.2rem; }
+    svg { width: 100%; min-width: 1040px; display: block; }
+    table { border-collapse: collapse; width: 100%; max-width: 760px; margin-top: 0.6rem; font-size: 0.95rem; }
+    th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid rgba(43,27,27,0.14); vertical-align: top; }
+    th { font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-muted); font-weight: 600; }
+    td:first-child { font-weight: 600; white-space: nowrap; }
+    @media print { .diagram-container { overflow-x: visible; } svg { min-width: 0; } }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">Exploding Kittens · Game ôn tiếng Anh</p>
+    <h1>Game xử lý thế nào</h1>
+    <p class="lead">Giáo viên điều khiển, các đội lần lượt chơi. Game kết thúc khi hết số ô hoặc hết giờ đã chọn, rồi hiện bục vinh danh.</p>
+
+    <h2>1. Một lượt chơi</h2>
+    <div class="diagram-container">
+      <svg viewBox="0 0 1040 690" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="so-do-quy-trinh-title so-do-quy-trinh-desc">
+        <title id="so-do-quy-trinh-title">Một lượt chơi</title>
+        <desc id="so-do-quy-trinh-desc">Đội chọn ô chữ và trả lời câu hỏi; đúng thì được 1 điểm và có thể liều rút 1 lá, sai thì bắt buộc rút 1 lá, rồi sang đội tiếp theo.</desc>
+        <defs>
+          <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#6a4a44"/></marker>
+          <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#99120f"/></marker>
+        </defs>
+        <rect width="100%" height="100%" fill="#fff8ec"/>
+
+        <!-- Arrows first -->
+        <line x1="380" y1="88" x2="380" y2="120" stroke="#6a4a44" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <line x1="380" y1="176" x2="380" y2="200" stroke="#6a4a44" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <line x1="480" y1="248" x2="580" y2="248" stroke="#6a4a44" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <line x1="380" y1="296" x2="380" y2="336" stroke="#6a4a44" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <line x1="380" y1="384" x2="380" y2="408" stroke="#6a4a44" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <line x1="480" y1="456" x2="580" y2="456" stroke="#99120f" stroke-width="1.4" marker-end="url(#arrow-accent)"/>
+        <line x1="680" y1="276" x2="680" y2="428" stroke="#6a4a44" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <line x1="380" y1="504" x2="380" y2="552" stroke="#6a4a44" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <path d="M680,484 V572 Q680,580 672,580 H480" fill="none" stroke="#6a4a44" stroke-width="1.2" marker-end="url(#arrow)"/>
+
+        <!-- Arrow labels -->
+        <rect x="512" y="228" width="36" height="14" rx="2" fill="#fff8ec"/>
+        <text x="530" y="239" fill="#6a4a44" font-size="10" font-weight="600" font-family="'Be Vietnam Pro', 'Segoe UI', Arial, sans-serif" text-anchor="middle" letter-spacing="0.1em">SAI</text>
+        <rect x="388" y="309" width="44" height="14" rx="2" fill="#fff8ec"/>
+        <text x="410" y="320" fill="#6a4a44" font-size="10" font-weight="600" font-family="'Be Vietnam Pro', 'Segoe UI', Arial, sans-serif" text-anchor="middle" letter-spacing="0.1em">ĐÚNG</text>
+        <rect x="510" y="436" width="40" height="14" rx="2" fill="#fff8ec"/>
+        <text x="530" y="447" fill="#99120f" font-size="10" font-weight="600" font-family="'Be Vietnam Pro', 'Segoe UI', Arial, sans-serif" text-anchor="middle" letter-spacing="0.1em">RÚT</text>
+        <rect x="388" y="521" width="48" height="14" rx="2" fill="#fff8ec"/>
+        <text x="412" y="532" fill="#6a4a44" font-size="10" font-weight="600" font-family="'Be Vietnam Pro', 'Segoe UI', Arial, sans-serif" text-anchor="middle" letter-spacing="0.1em">DỪNG</text>
+
+        <!-- Start -->
+        <rect x="280" y="40" width="200" height="48" rx="20" fill="rgba(43,27,27,0.03)" stroke="rgba(43,27,27,0.35)" stroke-width="1"/>
+        <text x="380" y="61" fill="#2b1b1b" font-size="13" font-weight="600" font-family="'Be Vietnam Pro', 'Segoe UI', Arial, sans-serif" text-anchor="middle">Chọn ô chữ</text>
+        <text x="380" y="77" fill="#6a4a44" font-size="10" font-family="'Be Vietnam Pro', 'Segoe UI', Arial, sans-serif" text-anchor="middle">GV chọn đội · đội chọn chữ cái</text>
+
+        <!-- Question -->
+        <rect x="280" y="120" width="200" height="56" rx="6" fill="#ffffff" stroke="#2b1b1b" stroke-width="1"/>
+        <text x="380" y="145" fill="#2b1b1b" font-size="13" font-weight="600" font-family="'Be Vietnam Pro', 'Segoe UI', Arial, sans-serif" text-anchor="middle">Hiện câu hỏi</text>
+        <text x="380" y="161" fill="#6a4a44" font-size="10" font-family="'Be Vietnam Pro', 'Segoe UI', Arial, sans-serif" text-anchor="middle">đội trả lời · GV bấm Đúng hoặc Sai</text>
+
+        <!-- Decision 1 -->
+        <polygon points="380,200 480,248 380,296 280,248" fill="#ffffff" stroke="#2b1b1b" stroke-width="1"/>
+        <text x="380" y="253" fill="#2b1b1b" font-size="13" font-weight="600" font-family="'Be Vietnam Pro', 'Segoe UI', Arial, sans-serif" text-anchor="middle">Trả lời đúng?</text>
+
+        <!-- Forced draw -->
+        <rect x="580" y="220" width="200" height="56" rx="6" fill="#ffffff" stroke="#2b1b1b" stroke-width="1"/>
+        <text x="680" y="245" fill="#2b1b1b" font-size="13" font-weight="600" font-family="'Be Vietnam Pro', 'Segoe UI', Arial, sans-serif" text-anchor="middle">Bắt buộc rút 1 lá</text>
+        <text x="680" y="261" fill="#6a4a44" font-size="10" font-family="'Be Vietnam Pro', 'Segoe UI', Arial, sans-serif" text-anchor="middle">có lá Skip thì bỏ qua được</text>
+
+        <!-- +1 -->
+        <rect x="280" y="336" width="200" height="48" rx="6" fill="#ffffff" stroke="#2b1b1b" stroke-width="1"/>
+        <text x="380" y="357" fill="#2b1b1b" font-size="13" font-weight="600" font-family="'Be Vietnam Pro', 'Segoe UI', Arial, sans-serif" text-anchor="middle">+1 điểm</text>
+        <text x="380" y="373" fill="#6a4a44" font-size="10" font-family="'Be Vietnam Pro', 'Segoe UI', Arial, sans-serif" text-anchor="middle">cộng vào bảng điểm của đội</text>
+
+        <!-- Decision 2 -->
+        <polygon points="380,408 480,456 380,504 280,456" fill="#ffffff" stroke="#2b1b1b" stroke-width="1"/>
+        <text x="380" y="453" fill="#2b1b1b" font-size="13" font-weight="600" font-family="'Be Vietnam Pro', 'Segoe UI', Arial, sans-serif" text-anchor="middle">Liều rút</text>
+        <text x="380" y="469" fill="#2b1b1b" font-size="13" font-weight="600" font-family="'Be Vietnam Pro', 'Segoe UI', Arial, sans-serif" text-anchor="middle">thêm 1 lá?</text>
+
+        <!-- Draw (focal) -->
+        <rect x="580" y="428" width="200" height="56" rx="6" fill="rgba(153,18,15,0.08)" stroke="#99120f" stroke-width="1.2"/>
+        <text x="680" y="453" fill="#2b1b1b" font-size="13" font-weight="600" font-family="'Be Vietnam Pro', 'Segoe UI', Arial, sans-serif" text-anchor="middle">Rút 1 lá</text>
+        <text x="680" y="469" fill="#6a4a44" font-size="10" font-family="'Be Vietnam Pro', 'Segoe UI', Arial, sans-serif" text-anchor="middle">xử lý lá theo sơ đồ 2</text>
+
+        <!-- End -->
+        <rect x="280" y="552" width="200" height="56" rx="20" fill="rgba(43,27,27,0.03)" stroke="rgba(43,27,27,0.35)" stroke-width="1"/>
+        <text x="380" y="577" fill="#2b1b1b" font-size="13" font-weight="600" font-family="'Be Vietnam Pro', 'Segoe UI', Arial, sans-serif" text-anchor="middle">Hết lượt</text>
+        <text x="380" y="593" fill="#6a4a44" font-size="10" font-family="'Be Vietnam Pro', 'Segoe UI', Arial, sans-serif" text-anchor="middle">sang đội tiếp theo</text>
+
+        <!-- Legend -->
+        <line x1="40" y1="636" x2="1000" y2="636" stroke="rgba(43,27,27,0.12)" stroke-width="0.8"/>
+        <rect x="40" y="652" width="24" height="12" rx="6" fill="rgba(43,27,27,0.03)" stroke="rgba(43,27,27,0.35)" stroke-width="1"/>
+        <text x="72" y="662" fill="#6a4a44" font-size="10" font-family="'Be Vietnam Pro', 'Segoe UI', Arial, sans-serif">Bắt đầu / kết thúc</text>
+        <rect x="220" y="652" width="24" height="12" rx="2" fill="#ffffff" stroke="#2b1b1b" stroke-width="1"/>
+        <text x="252" y="662" fill="#6a4a44" font-size="10" font-family="'Be Vietnam Pro', 'Segoe UI', Arial, sans-serif">Bước</text>
+        <polygon points="340,658 352,652 364,658 352,664" fill="#ffffff" stroke="#2b1b1b" stroke-width="1"/>
+        <text x="372" y="662" fill="#6a4a44" font-size="10" font-family="'Be Vietnam Pro', 'Segoe UI', Arial, sans-serif">Câu hỏi rẽ nhánh</text>
+        <rect x="520" y="652" width="24" height="12" rx="2" fill="rgba(153,18,15,0.08)" stroke="#99120f" stroke-width="1.2"/>
+        <text x="552" y="662" fill="#6a4a44" font-size="10" font-family="'Be Vietnam Pro', 'Segoe UI', Arial, sans-serif">Lúc gay cấn nhất</text>
+      </svg>
+    </div>
+
+    <h2>2. Khi rút lá</h2>
+    <p class="lead">Hai lá nguy hiểm là Mèo nổ và Attack. Đội bị ảnh hưởng còn có lá chặn trong tay thì vẫn thoát được.</p>
+    <div class="diagram-container">
+      <svg viewBox="0 0 1040 660" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="so-do-rut-la-title so-do-rut-la-desc">
+        <title id="so-do-rut-la-title">Khi rút lá</title>
+        <desc id="so-do-rut-la-desc">Rút trúng Mèo nổ thì dùng Defuse hoặc bị trừ 3 điểm; rút trúng Attack thì đội kế tiếp dùng Nope để chặn hoặc phải bốc ngay 2 lá; các lá khác xem bảng.</desc>
+        <defs>
+          <marker id="arrow2" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#6a4a44"/></marker>
+          <marker id="arrow2-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#99120f"/></marker>
+        </defs>
+        <rect width="100%" height="100%" fill="#fff8ec"/>
+
+        <!-- Arrows first -->
+        <line x1="520" y1="88" x2="520" y2="128" stroke="#6a4a44" stroke-width="1.2" marker-end="url(#arrow2)"/>
+        <path d="M420,176 H248 Q240,176 240,184 V332" fill="none" stroke="#6a4a44" stroke-width="1.2" marker-end="url(#arrow2)"/>
+        <path d="M620,176 H792 Q800,176 800,184 V332" fill="none" stroke="#6a4a44" stroke-width="1.2" marker-end="url(#arrow2)"/>
+        <line x1="520" y1="224" x2="520" y2="268" stroke="#6a4a44" stroke-width="1.2" marker-end="url(#arrow2)"/>
+        <path d="M150,380 H128 Q120,380 120,388 V476" fill="none" stroke="#6a4a44" stroke-width="1.2" marker-end="url(#arrow2)"/>
+        <path d="M330,380 H352 Q360,380 360,388 V476" fill="none" stroke="#99120f" stroke-width="1.4" marker-end="url(#arrow2-accent)"/>
+        <path d="M710,380 H688 Q680,380 680,388 V476" fill="none" stroke="#6a4a44" stroke-width="1.2" marker-end="url(#arrow2)"/>
+        <path d="M890,380 H912 Q920,380 920,388 V476" fill="none" stroke="#99120f" stroke-width="1.4" marker-end="url(#arrow2-accent)"/>
+
+        <!-- Arrow labels -->
+        <rect x="296" y="156" width="68" height="14" rx="2" fill="#fff8ec"/>
+        <text x="330" y="167" fill="#6a4a44" font-size="10" font-weight="600" font-family="'Be Vietnam Pro', 'Segoe UI', Arial, sans-serif" text-anchor="middle" letter-spacing="0.1em">MÈO NỔ</text>
+        <rect x="676" y="156" width="68" height="14" rx="2" fill="#fff8ec"/>
+        <text x="710" y="167" fill="#6a4a44" font-size="10" font-weight="600" font-family="'Be Vietnam Pro', 'Segoe UI', Arial, sans-serif" text-anchor="middle" letter-spacing="0.1em">ATTACK</text>
+        <rect x="528" y="239" width="64" height="14" rx="2" fill="#fff8ec"/>
+        <text x="560" y="250" fill="#6a4a44" font-size="10" font-weight="600" font-family="'Be Vietnam Pro', 'Segoe UI', Arial, sans-serif" text-anchor="middle" letter-spacing="0.1em">LÁ KHÁC</text>
+        <rect x="128" y="425" width="28" height="14" rx="2" fill="#fff8ec"/>
+        <text x="142" y="436" fill="#6a4a44" font-size="10" font-weight="600" font-family="'Be Vietnam Pro', 'Segoe UI', Arial, sans-serif" text-anchor="middle" letter-spacing="0.1em">CÓ</text>
+        <rect x="368" y="425" width="52" height="14" rx="2" fill="#fff8ec"/>
+        <text x="394" y="436" fill="#99120f" font-size="10" font-weight="600" font-family="'Be Vietnam Pro', 'Segoe UI', Arial, sans-serif" text-anchor="middle" letter-spacing="0.1em">KHÔNG</text>
+        <rect x="688" y="425" width="28" height="14" rx="2" fill="#fff8ec"/>
+        <text x="702" y="436" fill="#6a4a44" font-size="10" font-weight="600" font-family="'Be Vietnam Pro', 'Segoe UI', Arial, sans-serif" text-anchor="middle" letter-spacing="0.1em">CÓ</text>
+        <rect x="928" y="425" width="52" height="14" rx="2" fill="#fff8ec"/>
+        <text x="954" y="436" fill="#99120f" font-size="10" font-weight="600" font-family="'Be Vietnam Pro', 'Segoe UI', Arial, sans-serif" text-anchor="middle" letter-spacing="0.1em">KHÔNG</text>
+
+        <!-- Start -->
+        <rect x="420" y="40" width="200" height="48" rx="20" fill="rgba(43,27,27,0.03)" stroke="rgba(43,27,27,0.35)" stroke-width="1"/>
+        <text x="520" y="61" fill="#2b1b1b" font-size="13" font-weight="600" font-family="'Be Vietnam Pro', 'Segoe UI', Arial, sans-serif" text-anchor="middle">Rút 1 lá</text>
+        <text x="520" y="77" fill="#6a4a44" font-size="10" font-family="'Be Vietnam Pro', 'Segoe UI', Arial, sans-serif" text-anchor="middle">lá trên cùng của chồng bài</text>
+
+        <!-- Which card -->
+        <polygon points="520,128 620,176 520,224 420,176" fill="#ffffff" stroke="#2b1b1b" stroke-width="1"/>
+        <text x="520" y="181" fill="#2b1b1b" font-size="13" font-weight="600" font-family="'Be Vietnam Pro', 'Segoe UI', Arial, sans-serif" text-anchor="middle">Lá gì?</text>
+
+        <!-- Other cards -->
+        <rect x="440" y="268" width="160" height="48" rx="20" fill="rgba(43,27,27,0.03)" stroke="rgba(43,27,27,0.35)" stroke-width="1"/>
+        <text x="520" y="289" fill="#2b1b1b" font-size="13" font-weight="600" font-family="'Be Vietnam Pro', 'Segoe UI', Arial, sans-serif" text-anchor="middle">Lá khác</text>
+        <text x="520" y="305" fill="#6a4a44" font-size="10" font-family="'Be Vietnam Pro', 'Segoe UI', Arial, sans-serif" text-anchor="middle">xem bảng bên dưới</text>
+
+        <!-- Defuse? -->
+        <polygon points="240,332 330,380 240,428 150,380" fill="#ffffff" stroke="#2b1b1b" stroke-width="1"/>
+        <text x="240" y="377" fill="#2b1b1b" font-size="13" font-weight="600" font-family="'Be Vietnam Pro', 'Segoe UI', Arial, sans-serif" text-anchor="middle">Đội có lá</text>
+        <text x="240" y="393" fill="#2b1b1b" font-size="13" font-weight="600" font-family="'Be Vietnam Pro', 'Segoe UI', Arial, sans-serif" text-anchor="middle">Defuse?</text>
+
+        <!-- Nope? -->
+        <polygon points="800,332 890,380 800,428 710,380" fill="#ffffff" stroke="#2b1b1b" stroke-width="1"/>
+        <text x="800" y="377" fill="#2b1b1b" font-size="13" font-weight="600" font-family="'Be Vietnam Pro', 'Segoe UI', Arial, sans-serif" text-anchor="middle">Đội kế tiếp</text>
+        <text x="800" y="393" fill="#2b1b1b" font-size="13" font-weight="600" font-family="'Be Vietnam Pro', 'Segoe UI', Arial, sans-serif" text-anchor="middle">dùng Nope?</text>
+
+        <!-- Outcomes -->
+        <rect x="40" y="476" width="160" height="56" rx="6" fill="#ffffff" stroke="#2b1b1b" stroke-width="1"/>
+        <text x="120" y="501" fill="#2b1b1b" font-size="13" font-weight="600" font-family="'Be Vietnam Pro', 'Segoe UI', Arial, sans-serif" text-anchor="middle">Gỡ bom</text>
+        <text x="120" y="517" fill="#6a4a44" font-size="10" font-family="'Be Vietnam Pro', 'Segoe UI', Arial, sans-serif" text-anchor="middle">mất 1 lá Defuse</text>
+
+        <rect x="280" y="476" width="160" height="56" rx="6" fill="rgba(153,18,15,0.08)" stroke="#99120f" stroke-width="1.2"/>
+        <text x="360" y="501" fill="#2b1b1b" font-size="13" font-weight="600" font-family="'Be Vietnam Pro', 'Segoe UI', Arial, sans-serif" text-anchor="middle">BÙM: −3 điểm</text>
+        <text x="360" y="517" fill="#6a4a44" font-size="10" font-family="'Be Vietnam Pro', 'Segoe UI', Arial, sans-serif" text-anchor="middle">không xuống dưới 0</text>
+
+        <rect x="600" y="476" width="160" height="56" rx="6" fill="#ffffff" stroke="#2b1b1b" stroke-width="1"/>
+        <text x="680" y="501" fill="#2b1b1b" font-size="13" font-weight="600" font-family="'Be Vietnam Pro', 'Segoe UI', Arial, sans-serif" text-anchor="middle">Chặn Attack</text>
+        <text x="680" y="517" fill="#6a4a44" font-size="10" font-family="'Be Vietnam Pro', 'Segoe UI', Arial, sans-serif" text-anchor="middle">mất 1 lá Nope, không bốc</text>
+
+        <rect x="840" y="476" width="160" height="56" rx="6" fill="rgba(153,18,15,0.08)" stroke="#99120f" stroke-width="1.2"/>
+        <text x="920" y="501" fill="#2b1b1b" font-size="13" font-weight="600" font-family="'Be Vietnam Pro', 'Segoe UI', Arial, sans-serif" text-anchor="middle">Bốc ngay 2 lá</text>
+        <text x="920" y="517" fill="#6a4a44" font-size="10" font-family="'Be Vietnam Pro', 'Segoe UI', Arial, sans-serif" text-anchor="middle">Skip bỏ được 1 lá</text>
+
+        <!-- Callout -->
+        <text x="240" y="568" fill="#6a4a44" font-size="13" font-style="italic" font-family="'Noto Serif', 'Times New Roman', serif" text-anchor="middle">Cả hai trường hợp: Mèo nổ được nhét lại vào chồng bài.</text>
+
+        <!-- Legend -->
+        <line x1="40" y1="604" x2="1000" y2="604" stroke="rgba(43,27,27,0.12)" stroke-width="0.8"/>
+        <rect x="40" y="620" width="24" height="12" rx="6" fill="rgba(43,27,27,0.03)" stroke="rgba(43,27,27,0.35)" stroke-width="1"/>
+        <text x="72" y="630" fill="#6a4a44" font-size="10" font-family="'Be Vietnam Pro', 'Segoe UI', Arial, sans-serif">Bắt đầu / kết thúc</text>
+        <rect x="220" y="620" width="24" height="12" rx="2" fill="#ffffff" stroke="#2b1b1b" stroke-width="1"/>
+        <text x="252" y="630" fill="#6a4a44" font-size="10" font-family="'Be Vietnam Pro', 'Segoe UI', Arial, sans-serif">Kết quả</text>
+        <polygon points="340,626 352,620 364,626 352,632" fill="#ffffff" stroke="#2b1b1b" stroke-width="1"/>
+        <text x="372" y="630" fill="#6a4a44" font-size="10" font-family="'Be Vietnam Pro', 'Segoe UI', Arial, sans-serif">Câu hỏi rẽ nhánh</text>
+        <rect x="520" y="620" width="24" height="12" rx="2" fill="rgba(153,18,15,0.08)" stroke="#99120f" stroke-width="1.2"/>
+        <text x="552" y="630" fill="#6a4a44" font-size="10" font-family="'Be Vietnam Pro', 'Segoe UI', Arial, sans-serif">Đội bị phạt</text>
+      </svg>
+    </div>
+
+    <h2>Các lá khác</h2>
+    <table>
+      <thead><tr><th>Lá</th><th>Khi rút được</th></tr></thead>
+      <tbody>
+        <tr><td>Defuse, Skip, Nope</td><td>Giữ trong tay, dùng sau. Defuse gỡ Mèo nổ, Skip bỏ 1 lá phải rút, Nope chặn Attack hoặc Favor.</td></tr>
+        <tr><td>Favor</td><td>Chọn một đội khác, lấy 1 điểm của đội đó. Đội bị lấy có Nope thì chặn được.</td></tr>
+        <tr><td>See the Future</td><td>Xem trước 3 lá trên cùng của chồng bài.</td></tr>
+        <tr><td>Shuffle</td><td>Xáo lại chồng bài.</td></tr>
+        <tr><td>Lá mèo</td><td>Cộng điểm ngay: Tacocat, Cattermelon +1; Hairy Potato Cat, Beard Cat +2; Rainbow-Ralphing Cat +3.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</body>
+</html>
