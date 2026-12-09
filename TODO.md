@@ -13,7 +13,7 @@
 7. Chưa làm (chưa duyệt): nhạc nền, lưu lịch sử lớp.
 
 ## Chờ giáo viên quyết định
-- `Exploding_Kittens_Game_Rules.pdf` (luật chơi gốc, có bản quyền) đã lên repo. Đề xuất gỡ khỏi repo và thêm `*.pdf` vào `.gitignore`.
+(không có)
 
 ## Google Sheet câu hỏi
 - Link: https://docs.google.com/spreadsheets/d/1-vwPqbRycBRiHu96Nzbvp_W7psmt4XW_pzlEwJdG5BQ/edit
@@ -34,6 +34,7 @@
   - Bố cục vừa khít 1366×768 và 1920×1080.
   - 14 âm thanh CC0 của Chequered Ink nhúng base64 (nguồn ghi trong `assets/CREDITS.md`).
   - Chơi thử 2 đội không lỗi. Chưa nghe âm thanh bằng tai.
+- Gỡ `Exploding_Kittens_Game_Rules.pdf` khỏi repo (vẫn còn trên máy và trong lịch sử git cũ), thêm `*.pdf` vào .gitignore, trừ `docs/huong-dan*.pdf`.
 - Ảnh từ PPT nằm trong `cards/` (đã có trong .gitignore, không lên GitHub). File `.pptx` cũng không lên repo.
 
 ## Ghi chú bàn giao

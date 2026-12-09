@@ -2,3 +2,6 @@
 cards/
 # PowerPoint gốc có hình bản quyền
 *.pptx
+# PDF có bản quyền (luật chơi gốc): chỉ để trên máy. Ngoại lệ: file hướng dẫn tự viết
+*.pdf
+!docs/huong-dan*.pdf
