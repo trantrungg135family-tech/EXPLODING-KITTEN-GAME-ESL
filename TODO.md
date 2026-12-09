@@ -6,11 +6,9 @@
 ## Việc tiếp theo
 1. Chờ giáo viên thử `Exploding-Kittens-Neon.html` trên máy chiếu và loa thật, rồi góp ý.
 2. Chờ giáo viên: ảnh lá thật cho Defuse, Skip, Nope, Favor, See the Future, Shuffle, Attack và các lá mèo (bỏ vào `cards/` đúng tên, ví dụ `defuse.png`).
-3. Chờ giáo viên duyệt 26 câu mặc định A–Z, nay nằm trong Google Sheet (tab Câu hỏi, tick cột Duyệt).
-4. Chờ giáo viên bật chia sẻ Sheet "Bất kỳ ai có đường liên kết đều xem được", rồi thử nút Tải trong cửa sổ Câu hỏi của game (chưa thử với Sheet thật).
-5. Có thể đổi tên file bỏ chữ "Neon" (hỏi giáo viên trước).
-6. Phát hành GitHub Pages, viết hướng dẫn PDF tiếng Việt có ảnh.
-7. Chưa làm (chưa duyệt): nhạc nền, lưu lịch sử lớp.
+3. Có thể đổi tên file bỏ chữ "Neon" (hỏi giáo viên trước).
+4. Phát hành GitHub Pages, viết hướng dẫn PDF tiếng Việt có ảnh.
+5. Chưa làm (chưa duyệt): nhạc nền, lưu lịch sử lớp.
 
 ## Chờ giáo viên quyết định
 (không có)
@@ -25,7 +23,7 @@
 ## Đã xong
 - Liên kết thư mục với repo GitHub. Tạo skill `context-relay`.
 - Lối chơi đã duyệt: kết hợp ô chữ cái và rút bài, GV điều khiển, 2–6 đội, mỗi lượt liều rút tối đa 1 lá, có Attack và Nope.
-- Cửa sổ Câu hỏi có khung "Lấy câu hỏi từ Google Sheet": Tải, chọn bộ, Dùng bộ này. Đã thử với dữ liệu giả.
+- Cửa sổ Câu hỏi có khung "Lấy câu hỏi từ Google Sheet": Tải, chọn bộ, Dùng bộ này. Sheet đã chia sẻ công khai, GV đã duyệt 26 câu A–Z, đã tải thử thành công.
 - Bỏ câu hỏi cứu nguy khi rút Mèo nổ: không có Defuse là BÙM ngay, luôn trừ 3 điểm (hằng số `BOOM_PENALTY`, không xuống dưới 0).
 - Attack: đội kế tiếp bốc ngay 2 lá trong lượt của đội đánh, không phải trả lời câu hỏi trước (vẫn dùng được Skip, Nope).
 - `Exploding-Kittens-Neon.html`:
